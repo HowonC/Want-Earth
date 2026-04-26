@@ -1,0 +1,99 @@
+{
+  "version": "0.1",
+  "principle": "Reputation is non-transferable credibility. Governance Credits are consumable coordination rights.",
+  "baseLayerValue": {
+    "Attention": 8,
+    "Market Intelligence": 14,
+    "Trust & Verification": 12,
+    "Human Capital": 12,
+    "Local Infrastructure": 16,
+    "Creative Production": 10,
+    "Operations": 14,
+    "Capital Allocation": 18
+  },
+  "multipliers": {
+    "proofQuality": {
+      "weak": 0.2,
+      "acceptable": 1,
+      "strong": 1.4,
+      "reusable": 1.8
+    },
+    "reviewerConfidence": {
+      "singleNormal": 1,
+      "twoReviewersAgree": 1.2,
+      "highReputationReviewer": 1.25,
+      "disputedApproval": 0.5
+    },
+    "sourceWeight": {
+      "Community": 1,
+      "Creator": 1.05,
+      "Partner": 1.15,
+      "Foundation": 1.2,
+      "Government": 1.25
+    },
+    "antiSpamDecay": {
+      "firstThreeSimilarInSevenDays": 1,
+      "fourToSixSimilarInSevenDays": 0.7,
+      "sevenPlusSimilarInSevenDays": 0.35
+    }
+  },
+  "governanceCreditFormula": "floor(reputation_gain / 10)",
+  "governanceCreditCosts": {
+    "voteOnPoolAllocation": 1,
+    "boostMissionRequest": 2,
+    "requestPriorityReview": 3,
+    "proposeSmallCommunityMission": 5,
+    "proposePartnerFoundationMission": 15,
+    "openHighStakesChallenge": 20
+  },
+  "sampleMission": {
+    "title": "Map 20 affordable meals near campus",
+    "sponsor": "City Resilience Office",
+    "source": "Government",
+    "layer": "Local Infrastructure",
+    "budget": {
+      "usdc": 25,
+      "xp": 500,
+      "reviewUsdc": 5,
+      "reviewXp": 100,
+      "organizerStakeGovernanceCredits": 10
+    },
+    "slots": 10,
+    "rewardPerApprovedProof": {
+      "usdc": 2,
+      "xp": 40
+    },
+    "approvedContributors": 7,
+    "calculatedSpend": {
+      "contributorUsdc": 14,
+      "contributorXp": 280,
+      "unusedUsdc": 11,
+      "unusedXp": 220
+    }
+  },
+  "sampleReputationCalculation": {
+    "layer": "Local Infrastructure",
+    "source": "Government",
+    "baseLayerValue": 16,
+    "proofQualityMultiplier": 1.4,
+    "reviewerConfidenceMultiplier": 1.2,
+    "sourceWeight": 1.25,
+    "antiSpamDecay": 1,
+    "formula": "16 * 1.4 * 1.2 * 1.25 * 1",
+    "reputationGain": 34,
+    "governanceCreditsEarned": 3
+  },
+  "founderDemoMission": {
+    "title": "Give brutally honest feedback on Want: Earth demo",
+    "sponsor": "Founder",
+    "budget": {
+      "wld": 1
+    },
+    "slots": 5,
+    "rewardPerApprovedReview": {
+      "wld": 0.2
+    },
+    "proofRequired": "3 specific problems + 1 improvement proposal",
+    "duplicateRule": "one review per verified human"
+  }
+}

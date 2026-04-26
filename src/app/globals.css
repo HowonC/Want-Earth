@@ -453,6 +453,189 @@ button {
   gap: 10px;
 }
 
+.demo-mission-screen,
+.demo-agent-panel,
+.demo-chat-panel,
+.demo-night-layer,
+.demo-personal-chat,
+.demo-log {
+  position: absolute;
+  z-index: 7;
+  left: 18px;
+  right: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.66);
+  border-radius: 24px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 20px 42px rgba(31, 68, 70, 0.16);
+  backdrop-filter: blur(18px);
+  transition: transform 280ms ease, opacity 280ms ease;
+}
+
+.demo-mission-screen {
+  top: 216px;
+  display: grid;
+  gap: 8px;
+}
+
+.demo-mission-screen article {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3px 8px;
+  align-items: center;
+  border-radius: 18px;
+  padding: 10px;
+  background: rgba(238, 247, 240, 0.84);
+}
+
+.demo-mission-screen small {
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.demo-mission-screen strong {
+  grid-column: 1;
+  font-size: 14px;
+}
+
+.demo-mission-screen span {
+  grid-row: 1 / 3;
+  grid-column: 2;
+  border-radius: 999px;
+  padding: 7px 9px;
+  background: #111a18;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 950;
+}
+
+.demo-agent-panel {
+  top: 236px;
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 12px;
+  align-items: center;
+  background: rgba(17, 26, 24, 0.82);
+  color: #fff;
+}
+
+.demo-agent-face {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 50% 30%, #fff, #aeefff 28%, transparent 29%),
+    linear-gradient(145deg, rgba(56, 189, 248, 0.84), rgba(135, 88, 255, 0.78));
+}
+
+.demo-agent-face span {
+  width: 16px;
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(12, 22, 45, 0.82);
+  box-shadow: 15px 0 0 rgba(12, 22, 45, 0.82);
+}
+
+.demo-agent-panel p,
+.demo-chat-panel p,
+.demo-night-layer p,
+.demo-personal-chat p,
+.demo-log p {
+  margin: 4px 0 0;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.demo-chat-panel {
+  top: 250px;
+  background: rgba(255, 255, 255, 0.86);
+}
+
+.demo-chat-panel p,
+.demo-log p {
+  color: var(--muted);
+}
+
+.demo-chat-panel div {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.demo-chat-panel span,
+.demo-log span {
+  border-radius: 999px;
+  padding: 7px 9px;
+  background: #eef7ff;
+  color: #19415f;
+  font-size: 11px;
+  font-weight: 950;
+}
+
+.demo-night-layer {
+  top: 250px;
+  min-height: 150px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 72% 26%, rgba(255, 255, 255, 0.2), transparent 10%),
+    linear-gradient(145deg, rgba(8, 17, 38, 0.92), rgba(23, 37, 74, 0.88));
+  color: #fff;
+}
+
+.night-stars {
+  display: flex;
+  gap: 22px;
+  margin-bottom: 18px;
+}
+
+.night-stars span {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 0 24px rgba(255, 255, 255, 0.72);
+}
+
+.night-stars span:nth-child(2) {
+  width: 36px;
+  height: 36px;
+  background: #b9f4ff;
+}
+
+.night-stars span:nth-child(3) {
+  width: 18px;
+  height: 18px;
+  background: #ffe399;
+}
+
+.demo-personal-chat {
+  top: 252px;
+  background: rgba(17, 26, 24, 0.86);
+  color: #fff;
+}
+
+.demo-personal-chat span {
+  display: block;
+  margin-top: 10px;
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 12px;
+}
+
+.demo-log {
+  bottom: 136px;
+}
+
+.demo-log strong {
+  display: block;
+  margin-top: 8px;
+}
+
 .mission-card {
   border: 1px solid rgba(255, 255, 255, 0.66);
   border-radius: 24px;
@@ -608,23 +791,69 @@ button {
   backdrop-filter: blur(12px);
 }
 
-.scene-verify .mission-card,
-.scene-verify .demo-passport {
+.scene-world .mission-card,
+.scene-world .demo-passport {
   transform: translateY(18px);
   opacity: 0.28;
 }
 
-.scene-mission .mission-card.primary {
+.demo-mission-screen,
+.demo-agent-panel,
+.demo-chat-panel,
+.demo-night-layer,
+.demo-personal-chat,
+.demo-log {
+  pointer-events: none;
+  transform: translateY(18px) scale(0.96);
+  opacity: 0;
+}
+
+.scene-claim .mission-card.primary {
   transform: translateY(-18px) scale(1.03);
 }
 
-.scene-proof .mission-card.receipt {
+.scene-missions .demo-mission-screen,
+.scene-agent .demo-agent-panel,
+.scene-chat .demo-chat-panel,
+.scene-night .demo-night-layer,
+.scene-personal .demo-personal-chat,
+.scene-passport .demo-log {
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.scene-missions .demo-card-stack,
+.scene-agent .demo-card-stack,
+.scene-chat .demo-card-stack,
+.scene-night .demo-card-stack,
+.scene-personal .demo-card-stack {
+  transform: translateY(80px);
+  opacity: 0.18;
+}
+
+.scene-claim .mission-card.receipt {
   transform: scale(1) translateY(-18px);
   opacity: 1;
 }
 
 .scene-claim .demo-passport {
   transform: translateY(-18px) scale(1.03);
+}
+
+.scene-world .demo-card-stack,
+.scene-world .demo-passport,
+.scene-world .demo-mission-screen,
+.scene-world .demo-agent-panel,
+.scene-world .demo-chat-panel,
+.scene-world .demo-night-layer,
+.scene-world .demo-personal-chat,
+.scene-world .demo-log {
+  opacity: 0.08;
+}
+
+.scene-passport .demo-passport {
+  transform: translateY(-26px) scale(1.04);
 }
 
 @keyframes demo-pulse {

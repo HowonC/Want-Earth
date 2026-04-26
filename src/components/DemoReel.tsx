@@ -4,29 +4,59 @@ import { useState } from 'react';
 
 const scenes = [
   {
-    id: 'verify',
+    id: 'world',
     eyebrow: 'World ID',
-    title: 'One human enters.',
-    body: 'A verified person can join contribution missions without becoming a bot, farm, or fake account.',
+    title: 'One verified human.',
+    body: 'No fake crowd. No anonymous farming. The first rule is simple: one person, one claimable path.',
   },
   {
-    id: 'mission',
+    id: 'missions',
+    eyebrow: 'Mission Screen',
+    title: 'Work is sorted by value layer.',
+    body: 'Attention, market signal, trust review, local infrastructure, and creative production are different kinds of economic work.',
+  },
+  {
+    id: 'agent',
     eyebrow: 'Earth Agent',
-    title: 'A real mission appears.',
-    body: 'Market signal, local infrastructure, creative production, and trust work become visible.',
+    title: 'The agent routes demand.',
+    body: 'It does not replace the community. It points a verified human toward work that actually needs a human.',
   },
   {
-    id: 'proof',
-    eyebrow: 'Proof Loop',
-    title: 'Work becomes evidence.',
-    body: 'The contributor submits proof. A trusted stakeholder reviews it before reputation or reward moves.',
+    id: 'chat',
+    eyebrow: 'Mission Room',
+    title: 'Join the group before claiming.',
+    body: 'World Chat becomes the coordination room. Contributors divide work, ask questions, and leave a visible trail.',
   },
   {
     id: 'claim',
-    eyebrow: 'Reward Rail',
-    title: 'Value becomes claimable.',
-    body: 'XP records contribution. WLD/USDC rails can fund tiny quest pools when the demo runs inside World App.',
+    eyebrow: 'Review To Claim',
+    title: 'Proof first. Claim after review.',
+    body: 'A reward is not a button. It is released from a mission budget after proof survives review.',
   },
+  {
+    id: 'night',
+    eyebrow: 'Night Layer',
+    title: 'Reputation is not spent.',
+    body: 'Reputation records credibility. Governance Credits are the scarce rights used to propose, vote, boost, or challenge.',
+  },
+  {
+    id: 'personal',
+    eyebrow: 'Personal Chat',
+    title: 'Ask for a human route.',
+    body: 'A contributor can request a private path: what should I do next, what can I claim, what am I trusted for?',
+  },
+  {
+    id: 'passport',
+    eyebrow: 'My Page',
+    title: 'Passport, wallet, activity.',
+    body: 'The personal page shows the Contribution Star, claimable balance, governance credits, and recent proof log.',
+  },
+];
+
+const missionRows = [
+  ['Local Infrastructure', 'Map 20 affordable meals', '2 USDC + 40 XP'],
+  ['Market Intelligence', 'Interview 3 former users', '0.2 WLD pool'],
+  ['Trust Review', 'Check submitted evidence', '+12 Reputation'],
 ];
 
 export function DemoReel() {
@@ -57,8 +87,8 @@ export function DemoReel() {
         <div className="demo-world">
           <div className="demo-sun" />
           <div className="demo-balloon">
-            <strong>Partner Event</strong>
-            <span>92 trust</span>
+            <strong>Local Builder Night</strong>
+            <span>Host stake: 8 gov credits</span>
           </div>
           <div className="demo-planet">
             <button className="demo-building attention">
@@ -76,24 +106,69 @@ export function DemoReel() {
           </div>
         </div>
 
+        <div className="demo-mission-screen">
+          {missionRows.map(([layer, title, reward]) => (
+            <article key={title}>
+              <small>{layer}</small>
+              <strong>{title}</strong>
+              <span>{reward}</span>
+            </article>
+          ))}
+        </div>
+
+        <div className="demo-agent-panel">
+          <div className="demo-agent-face">
+            <span />
+          </div>
+          <div>
+            <strong>Recommended route</strong>
+            <p>Start with Local Infrastructure. Your proof history is strongest there.</p>
+          </div>
+        </div>
+
+        <div className="demo-chat-panel">
+          <strong>Mission Room</strong>
+          <p>Founder, 4 contributors, 1 reviewer</p>
+          <div>
+            <span>Join World Chat</span>
+            <span>Ask for role</span>
+          </div>
+        </div>
+
         <div className="demo-card-stack">
           <article className="mission-card primary">
-            <small>Local Infrastructure Lab</small>
-            <h2>Map affordable meals near campus</h2>
+            <small>Mission Budget</small>
+            <h2>Founder feedback sprint</h2>
             <div>
-              <span>20 XP</span>
-              <span>2 USDC</span>
-              <span>Proof required</span>
+              <span>1 WLD pool</span>
+              <span>5 slots</span>
+              <span>0.2 WLD / approved review</span>
             </div>
           </article>
           <article className="mission-card receipt">
-            <small>Impact Receipt</small>
-            <h2>Approved by City Resilience Office</h2>
+            <small>Review Result</small>
+            <h2>Proof accepted by reviewer</h2>
             <div>
-              <span>Contribution Star +12</span>
-              <span>Host review pending</span>
+              <span>+34 Local Reputation</span>
+              <span>+3 Gov Credits</span>
             </div>
           </article>
+        </div>
+
+        <div className="demo-night-layer">
+          <div className="night-stars">
+            <span />
+            <span />
+            <span />
+          </div>
+          <strong>Reputation stays. Governance Credits are spent.</strong>
+          <p>15 credits available. Propose mission costs 5. Challenge costs 20.</p>
+        </div>
+
+        <div className="demo-personal-chat">
+          <strong>Personal route request</strong>
+          <p>“What can I do next that actually matters?”</p>
+          <span>Agent checks reputation, wallet, and pending reviews.</span>
         </div>
 
         <div className="demo-passport">
@@ -105,9 +180,15 @@ export function DemoReel() {
           </div>
           <div>
             <strong>Earth Passport</strong>
-            <p>Verified contribution profile</p>
+            <p>4 USDC claimable · 0.3 WLD pending · 15 Gov Credits</p>
           </div>
           <button>Claim</button>
+        </div>
+
+        <div className="demo-log">
+          <span>Recent activity</span>
+          <strong>Food map proof approved</strong>
+          <p>Event review due in 6h. Host score waits for attendee verification.</p>
         </div>
 
         <div className="demo-controls">
@@ -122,7 +203,7 @@ export function DemoReel() {
         </div>
 
         <button className="demo-next" onClick={() => setSceneIndex((current) => (current + 1) % scenes.length)}>
-          Next scene
+          Next
         </button>
       </section>
     </main>
