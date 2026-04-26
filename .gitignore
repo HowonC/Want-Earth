@@ -33,6 +33,7 @@ yarn-error.log*
 
 # local demo data
 /.data/
+/.tmp-assets/
 
 # env files (can opt-in for committing if needed)
 .env*

@@ -875,11 +875,13 @@ export function WantEarthApp({ bootstrap }: { bootstrap: Bootstrap }) {
             <span>World Mini App</span>
           </div>
           <div className="onboarding-orbit">
-            <div className="mini-sun" />
-            <div className="mini-planet">
-              <span className="mini-building b1" />
-              <span className="mini-building b2" />
-              <span className="mini-building b3" />
+            <div className="onboarding-globe">
+              <span className="globe-shine" />
+              <span className="globe-land land-a" />
+              <span className="globe-land land-b" />
+              <span className="globe-land land-c" />
+              <span className="globe-orbit orbit-a" />
+              <span className="globe-orbit orbit-b" />
             </div>
           </div>
           <div className="onboarding-copy">
